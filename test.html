@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Одинокие Сердца NEXTa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Merriweather:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #111;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        .serif {
+            font-family: 'Merriweather', serif;
+        }
+        .magazine-section {
+            min-height: 100vh; /* Каждая секция занимает минимум весь экран */
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border-bottom: 1px solid #333;
+        }
+        /* Убираем бордер у последней секции */
+        .magazine-section:last-child {
+            border-bottom: none;
+        }
+        
+        .text-shadow {
+            text-shadow: 2px 2px 0px #ff0055;
+        }
+        /* Loading animation dot pulses */
+        .loading-dots span {
+            animation: blink 1.4s infinite both;
+        }
+        .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+        
+        @keyframes blink {
+            0% { opacity: 0.2; }
+            20% { opacity: 1; }
+            100% { opacity: 0.2; }
+        }
+        
+        /* Custom Scrollbar hide */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+    </style>
+</head>
+<body class="bg-black">
+
+    <!-- App Container -->
+    <div class="max-w-md mx-auto bg-neutral-900 min-h-screen relative shadow-2xl shadow-pink-900/20 border-x border-neutral-800">
+        
+        <!-- SECTION 1: COVER -->
+        <div id="page-1" class="magazine-section">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover opacity-60" alt="Cover Girl">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+            </div>
+            
+            <div class="relative z-10 p-6 flex flex-col h-full justify-end pb-12">
+                <div class="bg-pink-600 text-white text-xs font-bold px-2 py-1 inline-block w-max mb-4 uppercase tracking-widest">Спецвыпуск №1</div>
+                <h1 class="text-6xl font-black uppercase leading-none mb-2 text-white text-shadow">NEXT<br><span class="text-pink-500 italic serif text-4xl normal-case">Lonely Hearts</span></h1>
+                
+                <div class="space-y-4 mt-6 border-l-4 border-pink-600 pl-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-yellow-400 uppercase">Скандал в закрепе!</h2>
+                        <p class="text-sm text-gray-300">Кто удалил сообщение админа и почему это была бывшая?</p>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-yellow-400 uppercase">Топ-5 женихов чата</h2>
+                        <p class="text-sm text-gray-300">Разбор полетов: у кого больше стикеров, а у кого — денег.</p>
+                    </div>
+                </div>
+
+                <div class="mt-12 text-center animate-bounce">
+                    <a href="#page-2" class="text-xs text-gray-400 uppercase tracking-widest no-underline hover:text-white transition-colors">
+                        Листай вниз ▼
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: HERO OF THE MONTH -->
+        <div id="page-2" class="magazine-section p-4 justify-center">
+            <div class="flex items-center justify-between mb-6 mt-4">
+                <h2 class="text-3xl font-black italic text-pink-500 uppercase">Краш<br><span class="text-white text-xl not-italic">Недели</span></h2>
+                <span class="text-4xl">🔥</span>
+            </div>
+
+            <div class="bg-white text-black rounded-lg overflow-hidden shadow-lg transform rotate-1 mb-6">
+                <div class="relative h-72">
+                    <img src="https://i.imgur.com/DOu4nzZ.jpeg" 
+                         class="w-full h-full object-cover" 
+                         alt="Hero"
+                         onerror="this.src='https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=800&auto=format&fit=crop'">
+                    <div class="absolute bottom-0 left-0 bg-yellow-400 px-4 py-1 text-lg font-bold transform -skew-x-12 -ml-2 mb-4">
+                        ЯН, 21+
+                    </div>
+                </div>
+                <div class="p-4">
+                    <p class="font-bold mb-2">Статус: <span class="font-normal text-gray-600">"Сложно найти, легко потерять, невозможно кикнуть."</span></p>
+                    
+                    <div class="grid grid-cols-2 gap-4 mt-4 text-sm">
+                        <div>
+                            <h4 class="font-bold text-pink-600 uppercase text-xs">Суперсила</h4>
+                            <p>Может писать большие тексты в чате.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-red-600 uppercase text-xs">Ред флаг</h4>
+                            <p>Слишком добрый.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-neutral-800 p-4 rounded-lg border border-neutral-700 mb-4">
+                <h3 class="text-center font-bold text-yellow-400 mb-3 uppercase tracking-widest">Мнение редакции</h3>
+                <p class="serif italic text-center text-gray-300 text-sm">"Мы не знаем, ищет ли он любовь, но он точно ищет, с кем поиграть в Доту в 3 часа ночи. Девочки, будьте осторожны."</p>
+            </div>
+            
+            <div class="text-center mt-auto pb-8 opacity-50">
+                <p class="text-xs">▼ далее</p>
+            </div>
+        </div>
+
+        <!-- SECTION 3: HOROSCOPE & ADS -->
+        <div id="page-3" class="magazine-section p-4 justify-center">
+            <h2 class="text-3xl font-black text-center mb-8 uppercase mt-4">Гороскоп<br><span class="text-purple-400 text-lg font-normal serif italic">AI Edition ✨</span></h2>
+
+            <div class="bg-neutral-800 p-4 rounded-xl border border-neutral-700 mb-6 relative overflow-hidden">
+                <div class="absolute top-0 right-0 -mt-2 -mr-2 w-16 h-16 bg-purple-600 blur-xl opacity-50 rounded-full"></div>
+                
+                <div class="mb-4">
+                    <div class="text-4xl mb-2">🔮</div>
+                    <h4 class="font-bold text-white mb-1">Пророчество чата</h4>
+                    <p id="horoscopeText" class="text-sm text-gray-300 italic">Нажми кнопку ниже, чтобы узнать, что звезды (и нейросеть) приготовили для участников чата сегодня...</p>
+                </div>
+
+                <button onclick="generateHoroscope()" id="horoscopeBtn" class="w-full bg-purple-700 hover:bg-purple-600 text-white text-xs font-bold py-2 px-4 rounded-lg transition-colors uppercase tracking-wider flex justify-center items-center gap-2">
+                    <span>✨ Спросить Нейросеть</span>
+                </button>
+            </div>
+
+            <div class="border-t-2 border-dashed border-neutral-700 my-6"></div>
+
+            <div class="bg-yellow-400 text-black p-4 rounded-lg transform -rotate-1 shadow-lg relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-red-600 text-white text-xs font-bold px-2 py-1">РЕКЛАМА</div>
+                <h3 class="font-black text-2xl uppercase mb-1">Куплю кружочки!</h3>
+                <p class="text-sm leading-tight font-medium">Дорого. Скупаю ваши неудачные видео-сообщения, чтобы шантажировать вас в будущем.</p>
+                <p class="text-xs mt-2 opacity-75">Обращаться к Админу.</p>
+            </div>
+
+            <div class="mt-4 bg-pink-600 text-white p-4 rounded-lg transform rotate-1 shadow-lg relative overflow-hidden mb-4">
+                 <div class="absolute top-0 left-0 bg-black text-white text-xs font-bold px-2 py-1">КУРСЫ</div>
+                 <h3 class="font-black text-xl uppercase mb-1">Как перестать быть душнилой?</h3>
+                 <p class="text-sm">Бесплатный вебинар для тех, кто исправляет "тся/ться".</p>
+            </div>
+            
+             <div class="text-center mt-auto pb-8 opacity-50">
+                <p class="text-xs">▼ далее</p>
+            </div>
+        </div>
+
+         <!-- SECTION 4: INTERACTIVE TEST -->
+         <div id="page-4" class="magazine-section p-4 justify-center items-center text-center">
+            <h2 class="text-2xl font-bold mb-6">AI Сканер<br>Совместимости ✨</h2>
+            
+            <div class="bg-neutral-800 p-6 rounded-2xl w-full max-w-xs border border-neutral-700 shadow-lg shadow-pink-900/30">
+                <p class="text-sm text-gray-400 mb-4">Введи имя краша из чата:</p>
+                <input type="text" id="crushName" placeholder="@username" class="w-full bg-neutral-900 text-white p-3 rounded-lg mb-4 text-center focus:outline-none focus:ring-2 focus:ring-pink-600 border border-neutral-700">
+                
+                <button id="calcBtn" onclick="calculateLoveAI()" class="w-full bg-gradient-to-r from-pink-600 to-purple-600 text-white font-bold py-3 rounded-lg shadow-lg active:scale-95 transition-transform flex justify-center items-center gap-2">
+                    <span>✨ Узнать судьбу</span>
+                </button>
+
+                <div id="resultArea" class="hidden mt-6 pt-6 border-t border-neutral-700 transition-all duration-500">
+                    <div class="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-b from-pink-400 to-pink-600 mb-2" id="percentage">0%</div>
+                    <p class="text-sm text-gray-300 leading-relaxed" id="resultText">...</p>
+                </div>
+            </div>
+            
+            <p class="text-xs text-gray-500 mt-6 max-w-xs pb-12">Powered by Gemini AI. Результаты являются шуткой (или нет?).<br><br>NEXT MAGAZINE © 2025</p>
+        </div>
+
+    </div>
+
+    <script>
+        // --- CONFIGURATION ---
+        const apiKey = ""; // System will provide key
+
+        // --- MOCK DATA (FALLBACKS) ---
+        // These are used if the API key is missing or the request fails
+        const mockHoroscopes = [
+            "Сегодня звезды советуют не открывать чат до обеда, иначе риск бана возрастает на 99%.",
+            "Ваш асцендент в знаке 'Душнила'. Постарайтесь не исправлять грамматические ошибки других хотя бы час.",
+            "Меркурий ретроградный. Отличный день, чтобы записать 10-минутное голосовое и удалить его через секунду.",
+            "Осторожно! Вас могут отметить в сообщении 'всем'. Сохраняйте спокойствие.",
+            "Идеальное время для смены аватарки. Но не ставьте аниме — не поймут.",
+            "Сегодня вам повезет в любви, но только если вы не будете спамить стикерами."
+        ];
+
+        const mockLoveResults = [
+            "Это мэтч! Вы подходите друг другу как стикер и контекст.",
+            "Бегите. У вас разные вкусы на мемы, это фатально.",
+            "Возможно все, если один из вас купит другому Премиум.",
+            "Ваша совместимость держится на честном слове и общем чате.",
+            "Он читает ваши сообщения через шторку уведомлений. Задумайтесь.",
+            "Звезды говорят: 50/50. Либо поженитесь, либо заблокируете друг друга."
+        ];
+
+        // --- GEMINI API HELPER ---
+        async function callGemini(prompt) {
+            if (!apiKey) {
+                console.warn("API Key not found. Returning null to trigger fallback.");
+                return null;
+            }
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }]
+                    })
+                });
+                
+                if (!response.ok) throw new Error('API Error');
+                
+                const data = await response.json();
+                return data.candidates[0].content.parts[0].text;
+            } catch (error) {
+                console.error(error);
+                return null;
+            }
+        }
+
+        // --- FEATURE 1: AI HOROSCOPE ---
+        async function generateHoroscope() {
+            const textEl = document.getElementById('horoscopeText');
+            const btn = document.getElementById('horoscopeBtn');
+            
+            // UI Loading State
+            const originalBtnText = btn.innerHTML;
+            btn.innerHTML = '<div class="loading-dots"><span>.</span><span>.</span><span>.</span></div>';
+            btn.disabled = true;
+            
+            const prompt = "Напиши короткий (максимум 2 предложения), смешной и немного язвительный гороскоп на сегодня для типичного участника Телеграм-чата. Упомяни вещи вроде стикеров, голосовых, игнора, реакций, кружочков или админов. Язык: Русский. Тон: Шутливый.";
+            
+            let aiResponse = null;
+            try {
+                aiResponse = await callGemini(prompt);
+            } catch (e) {
+                console.log("API failed, using fallback");
+            }
+
+            // Use AI response OR Fallback
+            if (aiResponse) {
+                textEl.innerText = aiResponse;
+            } else {
+                // Pick random mock horoscope
+                const randomHoroscope = mockHoroscopes[Math.floor(Math.random() * mockHoroscopes.length)];
+                textEl.innerText = randomHoroscope + " (AI оффлайн, это резервное предсказание)";
+            }
+            
+            textEl.classList.remove('italic', 'text-gray-300');
+            textEl.classList.add('text-white', 'font-medium');
+
+            // Reset Button
+            btn.innerHTML = originalBtnText;
+            btn.disabled = false;
+        }
+
+        // --- FEATURE 2: AI LOVE CALCULATOR ---
+        async function calculateLoveAI() {
+            const name = document.getElementById('crushName').value;
+            if (!name) return; 
+            
+            const resultArea = document.getElementById('resultArea');
+            const percentEl = document.getElementById('percentage');
+            const textEl = document.getElementById('resultText');
+            const btn = document.getElementById('calcBtn');
+
+            // UI Loading
+            resultArea.classList.remove('hidden');
+            percentEl.innerText = "--%";
+            textEl.innerHTML = '<div class="loading-dots text-center"><span>•</span> <span>•</span> <span>•</span></div>';
+            btn.disabled = true;
+            btn.classList.add('opacity-50');
+
+            const percent = Math.floor(Math.random() * 101);
+            
+            const prompt = `Ты циничный эксперт по отношениям в Телеграм-чатах. Пользователь хочет узнать совместимость с юзером "${name}". 
+            Результат совместимости: ${percent}%.
+            Напиши ОДНО короткое, смешное предложение-вердикт (макс 20 слов) на русском языке. 
+            Объясни этот процент, используя терминологию Телеграма (стикерпаки, пересылка сообщений, "был в сети недавно", реакции, премиум).
+            Если процент высокий - будь восторженным, если низкий - саркастичным.`;
+
+            let aiText = null;
+            try {
+                aiText = await callGemini(prompt);
+            } catch (e) {
+                console.log("API failed, using fallback");
+            }
+            
+            // Update UI
+            percentEl.innerText = percent + '%';
+            
+            if (aiText) {
+                textEl.innerText = aiText;
+            } else {
+                // Fallback logic based on percent
+                if (percent > 80) {
+                    textEl.innerText = mockLoveResults[0]; // Good result
+                } else if (percent < 30) {
+                    textEl.innerText = mockLoveResults[1]; // Bad result
+                } else {
+                    // Random mid result
+                    const randomRes = mockLoveResults[Math.floor(Math.random() * mockLoveResults.length)];
+                    textEl.innerText = randomRes;
+                }
+            }
+
+            btn.disabled = false;
+            btn.classList.remove('opacity-50');
+        }
+    </script>
+</body>
+</html>
